@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Personal Finance Advisor Bot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav><b>Finance Advisor Bot</b><a href="#demo">Try it</a><a href="#scenarios">Who it's for</a><a href="#features">Features</a><a href="#arch">Architecture</a><a href="#build">Build plan</a><a href="#stack">Tech stack</a></nav>
+
+<section class="hero" id="demo">
+<div>
+<h1>Know where your money goes, and what to do next.</h1>
+<p class="lead">An AI-powered assistant that tracks income and expenses, builds a personalised budget, flags overspending and suggests how much to save. Built with Flask, SQLAlchemy and Gemini.</p>
+<p class="lead">Try the demo on the right. It uses fixed budget rules in your browser; the full app sends your data to Gemini for advice.</p>
+</div>
+<div class="card demo">
+<div class="row"><label>Monthly income (₹)<input id="inc" type="number" min="0" value="30000"></label></div>
+<div class="stats"><div><small>Spent</small><strong id="sp">-</strong></div><div><small>Saved</small><strong id="sv">-</strong></div><div><small>Savings rate</small><strong id="sr">-</strong></div></div>
+<div id="bars"></div>
+<form id="f" class="row" onsubmit="return false">
+<label>Category<select id="cat"></select></label>
+<label>Amount (₹)<input id="amt" type="number" min="1" placeholder="e.g. 500"></label>
+<button id="add" type="button">Add expense</button>
+</form>
+<p id="err" role="alert"></p>
+<div class="chips" id="chips"></div>
+<div id="tip"></div>
+</div>
+</section>
+
+<section id="scenarios">
+<h2>Who it's for</h2>
+<p class="lead">The same tracker adapts to different money situations.</p>
+<div class="grid">
+<div class="scn"><h3>Salaried professional</h3><p>Logs daily spending across rent, food, transport and entertainment, then gets a budget plan and a monthly summary.</p></div>
+<div class="scn"><h3>College student</h3><p>Sets realistic limits on a small allowance and gets tips for cutting unnecessary spending.</p></div>
+<div class="scn"><h3>Freelancer</h3><p>Records income from several clients, sees which months save less and builds an emergency fund.</p></div>
+<div class="scn"><h3>Household manager</h3><p>Tracks shared income and bills like groceries, utilities, education and healthcare, and spots overruns.</p></div>
+</div>
+</section>
+
+<section id="features">
+<h2>What the app does</h2>
+<p class="lead">Five connected modules, all behind a secure login.</p>
+<div class="grid">
+<div class="card"><h3>Accounts and profile</h3><p>Register, log in, keep a session, manage your profile. Every financial page is a protected route.</p></div>
+<div class="card"><h3>Income and expenses</h3><p>Record income sources, log expenses by category and see a summary for each month.</p></div>
+<div class="card"><h3>Budget planning</h3><p>Set limits per category and compare them with actual spending.</p></div>
+<div class="card"><h3>AI advice</h3><p>Gemini writes a personalised budget, finds overspending, suggests savings and explains emergency fund goals.</p></div>
+<div class="card"><h3>Dashboard and reports</h3><p>Income overview, category breakdown, budget performance, savings progress and monthly reports.</p></div>
+<div class="card"><h3>Safe by design</h3><p>API keys live in a .env file, never in code. Inputs are validated and errors are handled.</p></div>
+</div>
+</section>
+
+<section id="arch">
+<h2>Architecture</h2>
+<p class="lead">Your data moves from the browser to Flask, is stored with SQLAlchemy, and is sent to Gemini for advice.</p>
+<div class="card" style="overflow-x:auto">
+<svg viewBox="0 0 900 250" role="img" aria-label="Architecture: user input to Flask app to database and Gemini, producing budget plan, saving suggestions and monthly report">
+<rect x="10" y="95" width="140" height="60" rx="8"/><text x="80" y="122" text-anchor="middle">User input</text><text x="80" y="140" text-anchor="middle">income, expenses, goals</text>
+<rect x="215" y="95" width="150" height="60" rx="8"/><text x="290" y="122" text-anchor="middle">Flask app</text><text x="290" y="140" text-anchor="middle">Jinja2 + routes</text>
+<rect x="215" y="195" width="150" height="45" rx="8"/><text x="290" y="222" text-anchor="middle">SQLite / PostgreSQL</text>
+<rect x="215" y="10" width="150" height="45" rx="8"/><text x="290" y="37" text-anchor="middle">.env API key</text>
+<rect x="430" y="95" width="150" height="60" rx="8"/><text x="505" y="122" text-anchor="middle">Gemini API</text><text x="505" y="140" text-anchor="middle">generative AI</text>
+<rect x="670" y="20" width="200" height="45" rx="8"/><text x="770" y="47" text-anchor="middle">Budget plan</text>
+<rect x="670" y="102" width="200" height="45" rx="8"/><text x="770" y="129" text-anchor="middle">Saving suggestions</text>
+<rect x="670" y="185" width="200" height="45" rx="8"/><text x="770" y="212" text-anchor="middle">Monthly summary report</text>
+<path d="M150 125H215M365 125H430M290 155V195M290 55V95M580 115L670 45M580 125H670M580 135L670 205"/>
+</svg>
+</div>
+</section>
+
+<section id="build">
+<h2>How it is built</h2>
+<p class="lead">Nine steps, from setup to public demo.</p>
+<ol class="flow">
+<li><div><b>Environment and AI setup</b><span>Flask, SQLAlchemy, Flask-Login, python-dotenv and the AI SDK; API keys in .env.</span></div></li>
+<li><div><b>Authentication and profile</b><span>Registration, login, sessions, protected routes and logout.</span></div></li>
+<li><div><b>Financial tracking</b><span>Income, expenses, categories, savings and monthly monitoring.</span></div></li>
+<li><div><b>AI budget engine</b><span>Budget generation, overspending detection, savings and emergency fund advice.</span></div></li>
+<li><div><b>Dashboard and reports</b><span>Charts, category analytics and monthly summaries.</span></div></li>
+<li><div><b>Database design</b><span>Users, income, categories, transactions, budgets, reports and savings records.</span></div></li>
+<li><div><b>Frontend and backend integration</b><span>Route handlers, Jinja2 templates, form validation and error handling.</span></div></li>
+<li><div><b>Public deployment with Ngrok</b><span>Run Flask locally and share a public URL for testing and demos.</span></div></li>
+<li><div><b>Testing and optimisation</b><span>Authentication, tracking, budgets, AI output, dashboard, reports and end-to-end flows.</span></div></li>
+</ol>
+</section>
+
+<section id="stack">
+<h2>Tech stack and requirements</h2>
+<div class="tags" style="margin:16px 0 28px"><span>Python</span><span>Flask</span><span>SQLAlchemy</span><span>SQLite / PostgreSQL</span><span>Jinja2</span><span>Flask-Login</span><span>Gemini AI</span><span>JavaScript</span><span>Ngrok</span></div>
+<div class="grid">
+<div class="card"><h3>Hardware</h3><ul class="req"><li>Intel Core i5 (8th gen) or Ryzen 5</li><li>8 GB RAM minimum, 16 GB recommended</li><li>256 GB SSD</li><li>10 Mbps internet or better</li></ul></div>
+<div class="card"><h3>Software</h3><ul class="req"><li>Windows 10/11, macOS Monterey+, or Ubuntu 20.04+</li><li>Chrome, Firefox or Edge</li><li>VS Code and Git</li><li>Python 3.8+</li></ul></div>
+</div>
+</section>
+
+<footer>Personal Finance Advisor Bot · AI Specialist (BFSI) project</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

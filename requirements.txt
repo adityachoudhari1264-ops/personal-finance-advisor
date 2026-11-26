@@ -1,0 +1,2 @@
+# No Python packages are required by the verified static HTML/CSS/JavaScript demo.
+# The application runs directly in a modern web browser.
